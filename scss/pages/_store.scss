@@ -1,0 +1,41 @@
+.store-page {
+    .product-grid {
+        margin-top: 40px;
+    }
+}
+
+// Estilos de páginas de contenido generales
+.has-bg-image {
+    padding: 80px 0;
+    background-color: var(--card-bg);
+    margin: 50px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    
+    @include mobile {
+        padding: 40px 0;
+        margin: 20px auto;
+    }
+}
+
+.page-title {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 10px;
+    
+    @include mobile {
+        font-size: 2em;
+    }
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2em;
+    color: $color-medium-text;
+    margin-bottom: 40px;
+    
+    @include mobile {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+}

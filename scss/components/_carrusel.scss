@@ -1,0 +1,84 @@
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-inner {
+    display: flex;
+    // La transición del inner ya no es necesaria, la manejará JS y la clase .active
+}
+
+.carousel-item {
+    min-width: 100%;
+    position: relative;
+    display: none; // Manejado por JS
+    
+    &.active {
+        display: block; // Manejado por JS
+    }
+
+    img {
+        width: 100%;
+        display: block;
+        height: auto;
+    }
+}
+
+.carousel-caption {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 90%; // Ocupa más espacio en móvil
+
+    h1 {
+        font-size: 4em;
+        margin-bottom: 10px;
+        @include mobile {
+            font-size: 2.5em;
+        }
+    }
+
+    p {
+        font-size: 1.5em;
+        font-weight: 400;
+        @include mobile {
+            font-size: 1em;
+        }
+    }
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 2em;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    &.prev {
+        left: 10px;
+        border-radius: 50%;
+    }
+
+    &.next {
+        right: 10px;
+        border-radius: 50%;
+    }
+}

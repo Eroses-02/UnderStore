@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underground Threads - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+    <header class="main-header">
+        <a href="index.html" class="logo">Underground Threads</a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="pages/tienda.html" class="nav-link">Tienda</a></li>
+                <li><a href="pages/coleccion.html" class="nav-link">Colección</a></li>
+                <li><a href="pages/nuestra-historia.html" class="nav-link">Nuestra Historia</a></li>
+                <li><a href="pages/contacto.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon-container">
+            <button id="openCartBtn" aria-label="Abrir Carrito de Compras">
+                <i class="fas fa-shopping-cart" style="font-size: 1.5em; color: var(--secondary-color);"></i>
+            </button>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <div class="carousel-container">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/SHEANBUZOVERDE.webp" alt="Colección de Invierno">
+                    <div class="carousel-caption">
+                        <h1 class="animate-fade-in">Tu estilo, sin ataduras.</h1>
+                        <p class="animate-slide-up">Descubre la nueva colección que redefine la moda urbana.</p>
+                        <a href="pages/tienda.html" class="btn btn-primary animate-scale-in">Comprar Ahora</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="img/erespalda.jpg" alt="Artículos de temporada">
+                    <div class="carousel-caption">
+                        <h1 class="animate-fade-in">Diseños exclusivos.</h1>
+                        <p class="animate-slide-up">Cada prenda es una declaración de individualidad.</p>
+                        <a href="pages/tienda.html" class="btn btn-primary animate-scale-in">Explora</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="img/mkesoalda.jpg" alt="Edición limitada">
+                    <div class="carousel-caption">
+                        <h1 class="animate-fade-in">La moda se encuentra con el arte.</h1>
+                        <p class="animate-slide-up">Piezas de edición limitada inspiradas en la cultura underground.</p>
+                        <a href="pages/tienda.html" class="btn btn-primary animate-scale-in">Ver Más</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control prev" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <section class="featured-products">
+        <div class="container">
+            <h2>Productos Destacados</h2>
+            <div class="product-grid">
+                <article class="product-card animate-product">
+                    <img src="img/choppers.jpeg" alt="Remera 'Neon Echo'">
+                    <h3>Remera 'Neon Echo'</h3>
+                    <p class="price">45.000 ARS</p>
+                    <button class="btn btn-secondary add-to-cart" data-product-id="1">Añadir al Carrito</button>
+                </article>
+                <article class="product-card animate-product">
+                    <img src="img/jeanbaggyy2k.webp" alt="Pantalón 'Urban'">
+                    <h3>Pantalón 'Urban'</h3>
+                    <p class="price">130.000 ARS</p>
+                    <button class="btn btn-secondary add-to-cart" data-product-id="2">Añadir al Carrito</button>
+                </article>
+                <article class="product-card animate-product">
+                    <img src="img/musculosaaaaaaaaa.jpg" alt="Musculosa 'Rebel'">
+                    <h3>Musculosa 'Rebel'</h3>
+                    <p class="price">51.500 ARS</p>
+                    <button class="btn btn-secondary add-to-cart" data-product-id="3">Añadir al Carrito</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Tu Carrito</h2>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                </div>
+            <div class="cart-summary">
+                <p>Total: <span id="cartTotal">0 ARS</span></p>
+                <button class="btn btn-primary">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 Underground Threads. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

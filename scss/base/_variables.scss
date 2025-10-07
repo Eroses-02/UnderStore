@@ -1,0 +1,23 @@
+// Variables CSS para una fácil personalización
+:root {
+    --primary-color: #{$color-pink-vibrant};
+    --secondary-color: #{$color-cyan-vibrant};
+    --bg-dark: #{$color-dark-main};
+    --text-light: #{$color-light-text};
+    --card-bg: #{$color-card-semi-transparent};
+    --header-footer-bg: #{$color-header-footer-semi-transparent};
+    --border-color: #{$color-pink-vibrant};
+    --medium-text: #b0b0b0; /* Añadida aquí para consistencia */
+}
+
+// Variables SASS para el preprocesamiento
+$color-pink-vibrant: #e91e63;
+$color-cyan-vibrant: #00bcd4;
+$color-dark-main: #121212;
+$color-light-text: #e0e0e0;
+$color-medium-text: #b0b0b0;
+$color-card-semi-transparent: rgba(28, 28, 28, 0.8);
+$color-header-footer-semi-transparent: rgba(28, 28, 28, 0.8);
+
+// Breakpoints
+$breakpoint-mobile: 768px;

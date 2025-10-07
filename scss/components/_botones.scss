@@ -1,0 +1,39 @@
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+
+    &:hover {
+        background-color: darken($color-pink-vibrant, 8%); // Uso de operador SASS
+        transform: translateY(-3px);
+    }
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #fff;
+
+    &:hover {
+        background-color: darken($color-cyan-vibrant, 10%); // Uso de operador SASS
+        transform: translateY(-3px);
+    }
+    
+    // Animación de feedback para el botón "Añadir al Carrito"
+    &.clicked {
+        background-color: var(--primary-color);
+        transform: scale(1.05);
+        transition: all 0.1s ease-out;
+    }
+}

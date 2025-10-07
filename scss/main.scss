@@ -1,0 +1,19 @@
+// scss/main.scss
+
+// 1. BASE Y VARIABLES (DEBEN IR PRIMERO)
+@import 'base/variables';
+@import 'base/mixins';
+@import 'base/reset';
+
+// 2. COMPONENTES GLOBALES
+@import 'components/header';
+@import 'components/footer';
+@import 'components/carousel';
+
+// 3. COMPONENTE ESPECÍFICO DEL CARRITO
+@import 'components/carrito'; // <-- IMPORTA AQUÍ EL NUEVO ARCHIVO
+
+// 4. ESTILOS DE PÁGINA (Si los tienes)
+@import 'pages/home';
+@import 'pages/tienda';
+@import 'pages/contacto';

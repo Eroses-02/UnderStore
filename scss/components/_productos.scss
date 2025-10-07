@@ -1,0 +1,60 @@
+/* Cuadrícula de productos (Uso de Grid para la disposición) */
+.product-grid {
+    display: grid;
+    // Uso de operadores SASS: 4 columnas en desktop (1200px / 280px ≈ 4.2), 2 en tablet, 1 en móvil.
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+    
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    // Animación de entrada para los productos (Desktop)
+    .store-page &,
+    .featured-products & {
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out forwards;
+        // Asigna un delay incremental usando JS o si fuera posible con SCSS, pero
+        // para un mejor control se recomienda JS o clases predefinidas.
+    }
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        transition: transform 0.3s ease;
+        object-fit: cover; // Asegura que la imagen se vea bien
+        max-height: 250px; // Límite de altura para uniformidad
+
+        &:hover {
+            transform: scale(1.03);
+        }
+    }
+
+    h3 {
+        font-size: 1.4em;
+        margin: 0 0 10px;
+    }
+
+    .price {
+        font-size: 1.2em;
+        color: var(--secondary-color);
+        font-weight: 600;
+    }
+}

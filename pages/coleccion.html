@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección - Underground Threads</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="../index.html" class="logo">Underground Threads</a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="tienda.html" class="nav-link">Tienda</a></li>
+                <li><a href="coleccion.html" class="nav-link">Colección</a></li>
+                <li><a href="nuestra-historia.html" class="nav-link">Nuestra Historia</a></li>
+                <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon-container">
+            <button id="openCartBtn" aria-label="Abrir Carrito de Compras">
+                <i class="fas fa-shopping-cart" style="font-size: 1.5em; color: var(--secondary-color);"></i>
+            </button>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <main class="collection-page has-bg-image">
+        <div class="container animate-fade-in">
+            <h2 class="page-title">Colección de Temporada</h2>
+            <p class="subtitle">Explora los diseños que definen la moda underground de la próxima temporada.</p>
+            
+            <div class="empty-state">
+                <p>¡Nuevos diseños están en camino! 🚧</p>
+                <p>Mientras tanto, explora nuestra <a href="tienda.html" class="highlight-link">Tienda</a> para encontrar piezas únicas.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Tu Carrito</h2>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                </div>
+            <div class="cart-summary">
+                <p>Total: <span id="cartTotal">0 ARS</span></p>
+                <button class="btn btn-primary">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 Underground Threads. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
