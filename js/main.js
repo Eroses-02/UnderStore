@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- LÓGICA DEL CARRITO DE COMPRAS ---
     
     // Simulación de "base de datos" de productos para la tienda
-    // Esto permite que el carrito sepa el precio y nombre de los productos añadidos.
     const storeProducts = [
         { id: 1, name: "Remera 'Neon Echo'", price: 45000 },
         { id: 2, name: "Pantalón 'Urban'", price: 130000 },
@@ -62,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Función auxiliar para formatear números como moneda local (ARS)
     const formatCurrency = (amount) => {
-        return amount.toLocaleString('es-AR', { minimumFractionDigits: 0 });
+        // Asegura que el número se formatee sin decimales
+        return amount.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
     };
 
     // 1. Guardar el carrito en LocalStorage
@@ -77,10 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Renderizar (dibujar) el contenido del carrito en el modal
     function renderCart() {
-        if (!cartItemsContainer) return;
+        if (!cartItemsContainer || !cartTotalElement || !cartCountElement) return;
 
         cartItemsContainer.innerHTML = '';
         let total = 0;
+        let itemCount = 0;
 
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = '<p class="cart-empty-message">El carrito está vacío. ¡Es hora de llenar tu armario!</p>';
@@ -93,18 +94,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     itemElement.innerHTML = `
                         <div class="item-info">
                             <h4>${product.name}</h4>
-                            <p>${item.quantity} x ${formatCurrency(product.price)} ARS</p>
+                            <p>${formatCurrency(product.price)} ARS c/u</p>
                         </div>
-                        <button class="remove-btn" data-id="${item.id}">Quitar</button>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}" aria-label="Disminuir cantidad">-</button>
+                            <span class="item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}" aria-label="Aumentar cantidad">+</button>
+                            <button class="remove-btn" data-id="${item.id}" aria-label="Eliminar producto">Quitar</button>
+                        </div>
                     `;
                     cartItemsContainer.appendChild(itemElement);
                     total += product.price * item.quantity;
+                    itemCount += item.quantity;
                 }
             });
         }
         
         cartTotalElement.textContent = formatCurrency(total) + ' ARS';
-        cartCountElement.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountElement.textContent = itemCount;
         saveCart();
     }
 
@@ -130,21 +137,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 300);
     }
 
-    // 5. Remover un producto (una unidad)
-    function removeFromCart(productId) {
+    // 5. Actualizar la cantidad de un producto
+    function updateQuantity(productId, change) {
         const itemIndex = cart.findIndex(item => item.id === productId);
 
         if (itemIndex > -1) {
-            if (cart[itemIndex].quantity > 1) {
-                // Si hay más de uno, reduce la cantidad
-                cart[itemIndex].quantity -= 1;
-            } else {
-                // Si solo queda uno, lo elimina del array
+            cart[itemIndex].quantity += change;
+
+            if (cart[itemIndex].quantity <= 0) {
+                // Eliminar el producto si la cantidad es cero o menor
                 cart.splice(itemIndex, 1);
             }
         }
         renderCart();
     }
+
+    // 6. Eliminar completamente un producto (botón "Quitar")
+    function removeItem(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        renderCart();
+    }
+
 
     // --- EVENT LISTENERS ---
 
@@ -181,12 +194,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Botón Quitar del carrito (Delegación de eventos)
+    // Botones de control de cantidad (Delegación de eventos)
     if (cartItemsContainer) {
         cartItemsContainer.addEventListener('click', (e) => {
-            if (e.target.classList.contains('remove-btn')) {
-                const productId = parseInt(e.target.dataset.id);
-                removeFromCart(productId);
+            const target = e.target;
+            const productId = parseInt(target.dataset.id);
+
+            if (target.classList.contains('increase-quantity')) {
+                updateQuantity(productId, 1);
+            } else if (target.classList.contains('decrease-quantity')) {
+                updateQuantity(productId, -1);
+            } else if (target.classList.contains('remove-btn')) {
+                removeItem(productId);
             }
         });
     }

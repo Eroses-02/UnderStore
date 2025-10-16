@@ -296,6 +296,12 @@ a:hover {
     transform: translateY(-3px);
 }
 
+/* Animación de feedback al hacer click */
+.btn-secondary.clicked {
+    transform: scale(0.95);
+    background-color: var(--primary-color);
+}
+
 /* Estilos para páginas de contenido */
 .has-bg-image {
     padding: 80px 0;
@@ -405,9 +411,11 @@ footer {
     margin: 0 15px;
     font-size: 1.5em;
     color: #b0b0b0;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .social-links a:hover {
+    color: var(--secondary-color); /* Cambia de color al hacer hover */
     transform: scale(1.1);
 }
 
@@ -415,6 +423,7 @@ footer {
 @media (max-width: 768px) {
     .main-header {
         flex-direction: column;
+        padding: 20px 20px; /* Ajuste de padding */
     }
 
     .main-nav ul {
@@ -425,6 +434,11 @@ footer {
 
     .main-nav ul li {
         margin: 5px 10px;
+    }
+
+    .nav-link:hover {
+        /* Desactiva el transform para evitar problemas en touch/scroll */
+        transform: none; 
     }
 
     .carousel-caption h1 {
@@ -446,14 +460,18 @@ footer {
     .social-links {
         margin-top: 15px;
     }
+
+    .cart-content {
+        max-width: 90%; /* Ajuste para que se vea mejor en pantallas muy pequeñas */
+        margin: 20% auto;
+    }
 }
 
-/* ESTILOS DE CARRITO DE COMPRAS - Aquí faltarían los estilos del modal que no se vieron en los parciales, pero es donde irían. */
-/* A continuación, se incluyen los estilos base del carrito, si los hubieras incluido en tu CSS original */
+/* ESTILOS DE CARRITO DE COMPRAS */
 
 .cart-icon-container {
     position: relative;
-    padding: 0 10px; /* Para dar espacio al ícono */
+    padding: 0 10px;
 }
 
 .cart-icon-container button {
@@ -466,7 +484,7 @@ footer {
 .cart-count {
     position: absolute;
     top: -5px;
-    right: 5px; /* Ajuste para el padding del header */
+    right: 5px;
     background-color: var(--primary-color); 
     color: var(--bg-dark);
     border-radius: 50%;
@@ -474,13 +492,28 @@ footer {
     font-size: 0.7em;
     font-weight: bold;
     min-width: 20px;
+    height: 20px; /* Asegura altura para un círculo perfecto */
+    display: flex; /* Centra el número */
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    pointer-events: none; /* Asegura que el click pase al botón debajo */
+    pointer-events: none;
 }
 
-/* Estilos del Modal del Carrito (Asumiendo que los agregaste) */
+/* Animación de rebote para feedback visual */
+.cart-count.bounce {
+    animation: bounce 0.3s ease;
+}
+
+@keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Estilos del Modal del Carrito */
 .cart-modal {
-    display: none; /* Controlado por JS para mostrar/ocultar */
+    display: none;
     position: fixed;
     z-index: 1000;
     left: 0;
@@ -490,6 +523,13 @@ footer {
     overflow: auto;
     background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease; /* Transición para mostrar/ocultar */
+    opacity: 0;
+}
+
+.cart-modal.open {
+    display: block;
+    opacity: 1;
 }
 
 .cart-content {
@@ -501,9 +541,15 @@ footer {
     max-width: 400px;
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
-    animation: slideInFromRight 0.3s ease-out; /* Animación simple al abrir */
+    transform: translateX(100%); /* Preparado para animación de entrada */
+    transition: transform 0.3s ease-out;
 }
 
+.cart-modal.open .cart-content {
+    animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+/* Eliminamos @keyframes slideInFromRight del final y lo ponemos aquí para claridad */
 @keyframes slideInFromRight {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
@@ -565,6 +611,35 @@ footer {
     color: #b0b0b0;
 }
 
+/* Botones dentro del carrito */
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+}
+
+.item-quantity {
+    font-weight: 700;
+    margin: 0 10px;
+    min-width: 15px;
+    text-align: center;
+}
+
+.quantity-btn {
+    background: var(--secondary-color);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quantity-btn:hover {
+    background: var(--primary-color);
+}
+
 .remove-btn {
     background-color: #f44336;
     color: white;
@@ -577,6 +652,7 @@ footer {
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
+    margin-left: 15px; /* Separación del control de cantidad */
 }
 
 .remove-btn:hover {
@@ -597,4 +673,34 @@ footer {
 
 .cart-summary .btn-primary {
     width: 100%;
+}
+
+/* Estilo para mensaje de carrito vacío */
+.cart-empty-message {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: #b0b0b0;
+    background-color: #2a2a2a;
+    border-radius: 5px;
+}
+
+/* ESTILOS ADICIONALES PARA LA PÁGINA DE COLECCIÓN VACÍA */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    border: 2px dashed #333;
+    border-radius: 8px;
+    background-color: rgba(28, 28, 28, 0.5);
+    margin-top: 40px;
+}
+
+.empty-state p {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.highlight-link {
+    color: var(--primary-color);
+    font-weight: 700;
 }
