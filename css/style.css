@@ -61,6 +61,7 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     border-bottom: 2px solid var(--border-color);
+    position: relative; 
 }
 
 .logo {
@@ -93,6 +94,25 @@ a:hover {
     color: var(--secondary-color);
     transform: translateY(-3px);
 }
+
+/* INICIO NUEVOS ESTILOS MENÚ HAMBURGUESA */
+.menu-toggle {
+    display: none; /* Oculto por defecto en escritorio */
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.8em;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.3s ease;
+    z-index: 1000;
+}
+
+.menu-toggle:hover {
+    color: var(--secondary-color);
+}
+/* FIN NUEVOS ESTILOS MENÚ HAMBURGUESA */
+
 
 /* Carrusel de la página de inicio */
 .hero-section {
@@ -368,8 +388,7 @@ a:hover {
     margin-bottom: 8px;
 }
 
-.form-group input,
-.form-group textarea {
+.form-group input, .form-group textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid #333;
@@ -379,8 +398,7 @@ a:hover {
     transition: border-color 0.3s ease;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.form-group input:focus, .form-group textarea:focus {
     outline: none;
     border-color: var(--secondary-color);
 }
@@ -419,56 +437,90 @@ footer {
     transform: scale(1.1);
 }
 
-/* Media Queries para Responsive Design */
+/* INICIO MEDIA QUERIES PARA RESPONSIVE Y MENÚ HAMBURGUESA */
 @media (max-width: 768px) {
+    /* Ajuste de flex-direction y padding en el header para móvil */
     .main-header {
-        flex-direction: column;
-        padding: 20px 20px; /* Ajuste de padding */
+        flex-direction: row; 
+        justify-content: space-between;
+        padding: 15px 20px;
+        flex-wrap: nowrap;
+    }
+
+    /* Mostrar el botón hamburguesa y reorganizar elementos */
+    .menu-toggle {
+        display: block; /* Muestra el botón */
+        order: 3; 
+    }
+    
+    .logo {
+        order: 1;
+    }
+    .cart-icon-container {
+        order: 4;
+        margin-left: 10px;
+    }
+
+    /* Ocultar y estilizar el menú para móvil (desplegable) */
+    .main-nav {
+        display: none; /* Oculta el menú principal por defecto en móvil */
+        position: absolute; 
+        top: 100%; 
+        left: 0;
+        width: 100%;
+        background-color: var(--header-footer-bg); 
+        border-top: 1px solid var(--border-color);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        z-index: 999; 
+        
+        /* Efecto de transición para una apertura suave */
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Clase que se activa con JS para mostrar el menú */
+    .main-nav.open {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .main-nav ul {
-        margin-top: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-direction: column; /* Apila los enlaces */
+        width: 100%;
+        padding: 10px 0;
+        margin: 0;
+        text-align: center;
     }
 
     .main-nav ul li {
-        margin: 5px 10px;
-    }
-
-    .nav-link:hover {
-        /* Desactiva el transform para evitar problemas en touch/scroll */
-        transform: none; 
-    }
-
-    .carousel-caption h1 {
-        font-size: 2.5em;
+        margin: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     
-    .carousel-caption p {
-        font-size: 1em;
+    .main-nav ul li:last-child {
+        border-bottom: none;
     }
 
-    .product-grid {
-        grid-template-columns: 1fr;
+    .main-nav .nav-link {
+        display: block;
+        padding: 15px 20px;
+        width: 100%;
     }
 
-    .footer-container {
-        flex-direction: column;
-    }
-
-    .social-links {
-        margin-top: 15px;
-    }
-
-    .cart-content {
-        max-width: 90%; /* Ajuste para que se vea mejor en pantallas muy pequeñas */
-        margin: 20% auto;
-    }
+    /* Ajustes generales de contenido para móviles */
+    .nav-link:hover { transform: none; }
+    .carousel-caption h1 { font-size: 2.5em; }
+    .carousel-caption p { font-size: 1em; }
+    .product-grid { grid-template-columns: 1fr; }
+    .footer-container { flex-direction: column; }
+    .social-links { margin-top: 15px; }
+    .cart-content { max-width: 90%; margin: 20% auto; }
 }
+/* FIN MEDIA QUERIES */
 
 /* ESTILOS DE CARRITO DE COMPRAS */
-
 .cart-icon-container {
     position: relative;
     padding: 0 10px;
@@ -485,35 +537,30 @@ footer {
     position: absolute;
     top: -5px;
     right: 5px;
-    background-color: var(--primary-color); 
+    background-color: var(--primary-color);
     color: var(--bg-dark);
     border-radius: 50%;
     padding: 2px 6px;
-    font-size: 0.7em;
-    font-weight: bold;
-    min-width: 20px;
-    height: 20px; /* Asegura altura para un círculo perfecto */
-    display: flex; /* Centra el número */
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    pointer-events: none;
+    font-size: 0.8em;
+    font-weight: 700;
+    transition: transform 0.1s ease;
 }
 
-/* Animación de rebote para feedback visual */
 .cart-count.bounce {
-    animation: bounce 0.3s ease;
+    animation: bounce 0.3s;
 }
 
 @keyframes bounce {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
 }
 
-/* Estilos del Modal del Carrito */
 .cart-modal {
-    display: none;
+    display: none; /* Oculto por defecto */
     position: fixed;
     z-index: 1000;
     left: 0;
@@ -521,15 +568,12 @@ footer {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(5px);
-    transition: opacity 0.3s ease; /* Transición para mostrar/ocultar */
-    opacity: 0;
 }
 
 .cart-modal.open {
     display: block;
-    opacity: 1;
 }
 
 .cart-content {
@@ -537,37 +581,24 @@ footer {
     margin: 10% auto;
     padding: 30px;
     border: 1px solid var(--border-color);
-    width: 90%;
-    max-width: 400px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
-    transform: translateX(100%); /* Preparado para animación de entrada */
-    transition: transform 0.3s ease-out;
-}
-
-.cart-modal.open .cart-content {
-    animation: slideInFromRight 0.3s ease-out forwards;
-}
-
-/* Eliminamos @keyframes slideInFromRight del final y lo ponemos aquí para claridad */
-@keyframes slideInFromRight {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
 }
 
 .cart-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 10px;
     margin-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
 }
 
 .close-btn {
-    color: var(--text-light);
-    float: right;
-    font-size: 28px;
+    color: #aaa;
+    font-size: 2em;
     font-weight: bold;
     background: none;
     border: none;
@@ -583,10 +614,10 @@ footer {
 }
 
 .cart-items {
-    max-height: 300px;
+    max-height: 400px;
     overflow-y: auto;
+    padding-right: 15px; /* Espacio para la barra de scroll */
     margin-bottom: 20px;
-    padding-right: 10px;
 }
 
 .cart-item {
@@ -594,7 +625,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px dashed #333;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
 .cart-item:last-child {
@@ -602,33 +633,31 @@ footer {
 }
 
 .item-info h4 {
-    font-size: 1em;
+    font-size: 1.1em;
     margin: 0;
 }
 
 .item-info p {
     font-size: 0.9em;
     color: #b0b0b0;
+    margin: 5px 0 0;
 }
 
-/* Botones dentro del carrito */
 .cart-item-actions {
     display: flex;
     align-items: center;
 }
 
 .item-quantity {
-    font-weight: 700;
     margin: 0 10px;
-    min-width: 15px;
-    text-align: center;
+    font-weight: 600;
 }
 
 .quantity-btn {
-    background: var(--secondary-color);
-    color: var(--bg-dark);
-    border: none;
-    border-radius: 50%;
+    background: var(--bg-dark);
+    color: white;
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
     width: 25px;
     height: 25px;
     font-size: 1em;
@@ -678,29 +707,7 @@ footer {
 /* Estilo para mensaje de carrito vacío */
 .cart-empty-message {
     text-align: center;
-    padding: 20px;
+    padding: 40px 0;
+    color: #aaa;
     font-style: italic;
-    color: #b0b0b0;
-    background-color: #2a2a2a;
-    border-radius: 5px;
-}
-
-/* ESTILOS ADICIONALES PARA LA PÁGINA DE COLECCIÓN VACÍA */
-.empty-state {
-    text-align: center;
-    padding: 50px 20px;
-    border: 2px dashed #333;
-    border-radius: 8px;
-    background-color: rgba(28, 28, 28, 0.5);
-    margin-top: 40px;
-}
-
-.empty-state p {
-    font-size: 1.3em;
-    margin-bottom: 15px;
-}
-
-.highlight-link {
-    color: var(--primary-color);
-    font-weight: 700;
 }

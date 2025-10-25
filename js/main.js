@@ -1,5 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- INICIO MODIFICACIÓN: LÓGICA DEL MENÚ HAMBURGUESA ---
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+            
+            // 1. Alterna la clase 'open' en el menú (CSS lo muestra/oculta)
+            mainNav.classList.toggle('open');
+            
+            // 2. Actualiza el estado ARIA
+            menuToggle.setAttribute('aria-expanded', !isExpanded);
+            
+            // 3. Cambia el ícono entre hamburguesa (fa-bars) y cerrar (fa-times)
+            const icon = menuToggle.querySelector('i');
+            if (!isExpanded) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Opcional: Cierra el menú si se hace clic en un enlace (para mejor UX en móvil)
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                // Solo si el menú está abierto 
+                if(mainNav.classList.contains('open')) {
+                    mainNav.classList.remove('open');
+                    // Restaurar el icono y aria
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    }
+    // --- FIN MODIFICACIÓN: LÓGICA DEL MENÚ HAMBURGUESA ---
+
+
     // --- LÓGICA DEL CARRUSEL ---
     const carouselInner = document.querySelector('.carousel-inner');
     const prevBtn = document.querySelector('.carousel-control.prev');
@@ -109,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-        
+
         cartTotalElement.textContent = formatCurrency(total) + ' ARS';
         cartCountElement.textContent = itemCount;
         saveCart();
@@ -127,9 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             cart.push({ id: productId, quantity: 1 });
         }
-        
+
         renderCart();
-        
+
         // Animación de rebote en el contador
         cartCountElement.classList.add('bounce');
         setTimeout(() => {
@@ -137,56 +180,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 300);
     }
 
-    // 5. Actualizar la cantidad de un producto
+    // 5. Actualizar cantidad
     function updateQuantity(productId, change) {
-        const itemIndex = cart.findIndex(item => item.id === productId);
+        const item = cart.find(item => item.id === productId);
 
-        if (itemIndex > -1) {
-            cart[itemIndex].quantity += change;
+        if (item) {
+            item.quantity += change;
 
-            if (cart[itemIndex].quantity <= 0) {
-                // Eliminar el producto si la cantidad es cero o menor
-                cart.splice(itemIndex, 1);
+            if (item.quantity <= 0) {
+                removeItem(productId);
+            } else {
+                renderCart();
             }
         }
-        renderCart();
     }
 
-    // 6. Eliminar completamente un producto (botón "Quitar")
+    // 6. Eliminar producto
     function removeItem(productId) {
         cart = cart.filter(item => item.id !== productId);
         renderCart();
     }
 
-
-    // --- EVENT LISTENERS ---
-
-    // Botones de "Añadir al Carrito" en toda la web
+    // Manejadores de eventos de la tienda
     document.querySelectorAll('.add-to-cart').forEach(button => {
         button.addEventListener('click', (e) => {
-            e.preventDefault();
-            const productId = parseInt(button.dataset.productId);
-            
-            // Animación de feedback visual
-            button.classList.add('clicked');
-            setTimeout(() => {
-                button.classList.remove('clicked');
-            }, 500);
-
+            const productId = parseInt(e.target.dataset.productId);
             addToCart(productId);
+            
+            // Animación de botón
+            e.target.classList.add('clicked');
+            setTimeout(() => {
+                e.target.classList.remove('clicked');
+            }, 300);
         });
     });
 
-    // Abrir y Cerrar Modal
+    // Manejadores de eventos del modal del carrito
     if (openCartBtn && cartModal) {
         openCartBtn.addEventListener('click', () => {
+            renderCart(); // Asegura que el contenido está actualizado
             cartModal.classList.add('open');
-            renderCart(); // Asegura que se renderice al abrir
         });
+
         closeCartBtn.addEventListener('click', () => {
             cartModal.classList.remove('open');
         });
-        // Cerrar modal al hacer clic fuera del contenido
+
+        // Cierra el modal si se hace clic fuera del contenido
         cartModal.addEventListener('click', (e) => {
             if (e.target === cartModal) { // Asegura que solo cierra si se hace click en el fondo
                 cartModal.classList.remove('open');
@@ -223,6 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    // Inicializar el carrito al cargar la página
-    renderCart();
+    // Inicializar el contador al cargar la página
+    renderCart(); 
 });
